@@ -4,7 +4,7 @@
 
 When asked to install a package, change a setting, add a program, configure a service, or otherwise modify the system — **always make the change declaratively in the Nix config files**. Never run `apt`, `pip`, `npm -g`, shell one-liners, or any ad-hoc system mutation. The right answer is always a `.nix` file edit.
 
-**Never `sudo` anything (in-session escalation should never be needed). Never `root@stone` specifically. Never attempt to reload i3.** `ssh root@<server>` (`.58`/`.17`/`.5`) is fine for reads, writes, and `nixos-rebuild switch --target root@<server>` — that's the normal server deploy mechanism, per the global `CLAUDE.md`. The `nix run .#switch` app in this repo is for `stone`/`twink` only; the servers' config (cluster-node netboot image, `server`) lives in `lab/nix-modules`, not here.
+**Never `sudo` anything (in-session escalation should never be needed). Never `root@stone` specifically. Never attempt to reload i3.** `ssh root@<server>` (`.58`/`.17`/`.5`) is fine for reads, writes, and `nixos-rebuild switch --target root@<server>` — that's the normal server deploy mechanism, per the global `CLAUDE.md`. The servers' config (cluster-node netboot image, `server`) lives in `lab/nix-modules`, not here.
 
 **Never leave removal comments in source.** When code is removed or migrated, delete it cleanly — no `# deprecated`, `# removed`, `# was here`, `# no longer`, or similar tombstone comments. If the context matters, it belongs in a git commit message, not the source file.
 
@@ -47,9 +47,9 @@ Format with `nix fmt`. `.githooks/pre-commit` runs CI's `nixfmt --check` on stag
 
 ```
 flake.nix                    # Flake inputs/outputs: each host's nixosConfiguration and <host>-installer; packages .#<host> (toplevel) and .#iso-<host>.
-build.nix                    # Flake apps that act: nix run .#<update|switch>.
+build.nix                    # Flake apps that act: nix run .#<update|add-host|remove-host>.
 hosts/
-  shared.nix                 # Shared entry point. Imports all common modules. Defines palette.
+  shared.nix                 # Shared entry point. Imports all common modules; takes palette from specialArgs.
   installer.nix              # Unattended installer ISO: disko + nixos-install of the host, host key from a HOSTKEYS stick
   stone/configuration.nix    # Per-host entry point + hardware-configuration.nix
   twink/configuration.nix    # Per-host entry point + hardware-configuration.nix
@@ -76,6 +76,7 @@ module/
     zed/                     # Zed editor + extensions + keymap + language modules
     zsh/                     # Zsh, nix-assembled prompt (prompt.nix), aliases, initContent
     claude.nix               # claude-code-bun package + `c` alias; claude-wrapper.nix merges profile drop-ins at launch
+  theme/                    # Solarized dark/light palettes, chosen per host
 package/                     # Overlay (overlays.default): sys, rend, tpm-client-cert, claude-config-merge
 check.nix                    # flake checks (claude-config-merge, wrapper argv)
 ```
@@ -104,7 +105,7 @@ foo.url = "git+ssh://git@github.com/gastrodon/foo";
 
 ## Key Patterns
 
-**Solarized Dark palette** — defined in `hosts/shared.nix` and threaded into i3 and home-manager via module args. When adding color-aware modules, accept `{ palette, ... }` and pass it from `hosts/shared.nix`.
+**Solarized palette** — `module/theme/` defines `solarized-dark.nix` and `solarized-light.nix`; `default.nix` picks one by hostname (twink = light). `flake.nix` passes it to each host as the `palette` specialArg, and `hosts/shared.nix` threads it into i3 and home-manager. `palette.variant` is `"dark"` or `"light"`. When adding color-aware modules, accept `{ palette, ... }`.
 
 **Identity** — user info (username, email, SSH key) lives in `module/identity.nix` and is available as `config.identity` throughout. Use it instead of hardcoding "eva".
 
