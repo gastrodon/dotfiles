@@ -3,6 +3,7 @@
   pkgs,
   lib,
   claude-code-nix,
+  palette,
   ...
 }:
 
@@ -13,7 +14,7 @@ let
     claude-code = claude-code-nix.packages.${pkgs.stdenv.hostPlatform.system}.default;
   };
 
-  userSettings = import ./settings.nix // {
+  userSettings = import ./settings.nix { inherit palette; } // {
     agent_servers."Claude Code" = {
       type = "custom";
       command = lib.getExe claude-agent-acp;

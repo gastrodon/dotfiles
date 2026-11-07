@@ -1,3 +1,4 @@
+{ palette }:
 {
   base_keymap = "VSCode";
 
@@ -15,7 +16,7 @@
   buffer_font_features.calt = true;
 
   theme = {
-    mode = "dark";
+    mode = palette.variant;
     light = "Solarized Light";
     dark = "Solarized Dark";
   };

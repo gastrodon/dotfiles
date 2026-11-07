@@ -19,15 +19,15 @@ lib.mkIf (desktop.session == "wayland") {
     x11.enable = true;
   };
 
-  dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
+  dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-${palette.variant}";
 
   gtk = {
     enable = true;
     theme = {
-      name = "Adwaita-dark";
+      name = palette.gtkTheme;
       package = pkgs.gnome-themes-extra;
     };
-    gtk3.extraConfig.gtk-application-prefer-dark-theme = true;
+    gtk3.extraConfig.gtk-application-prefer-dark-theme = palette.variant == "dark";
     gtk4.theme = null;
   };
 

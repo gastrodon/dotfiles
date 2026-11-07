@@ -51,6 +51,8 @@
       ...
     }@inputs:
     let
+      paletteFor = hostName: import ./module/theme { inherit hostName; };
+
       mkInstaller =
         { targetSystem, diskConfig }:
         nixpkgs.lib.nixosSystem {
@@ -70,7 +72,10 @@
     {
       nixosConfigurations.stone = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
-        specialArgs = { inherit claude-code-nix claude-desktop-nix nixpkgs-unstable; };
+        specialArgs = {
+	  inherit claude-code-nix claude-desktop-nix nixpkgs-unstable;
+          palette = paletteFor "stone";
+        };
         modules = [
           ./hosts/shared.nix
           ./hosts/stone/configuration.nix
@@ -93,7 +98,10 @@
 
       nixosConfigurations.twink = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
-        specialArgs = { inherit claude-code-nix claude-desktop-nix; };
+        specialArgs = {
+          inherit claude-code-nix claude-desktop-nix;
+          palette = paletteFor "twink";
+        };
         modules = [
           ./hosts/shared.nix
           ./hosts/twink/configuration.nix
