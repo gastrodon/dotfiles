@@ -11,6 +11,7 @@ let
 
     Options:
       --target HOST      Remote SSH target (repeatable; if specified, switch remotes)
+      --build-host HOST  Build on HOST over ssh, then activate on this machine (or on each --target)
 
     Examples:
       nix run .#switch -- twink
@@ -41,12 +42,18 @@ let
     HOSTNAME="''${HOST_ARG:-''${NIXOS_HOSTNAME:-$(hostname)}}"
 
     declare -a TARGET_HOSTS=()
+    declare -a BUILD_ARGS=()
 
     while [[ $# -gt 0 ]]; do
       case "$1" in
         --target)
           [[ -z "''${2:-}" ]] && { echo "Error: --target requires an argument" >&2; exit 1; }
           TARGET_HOSTS+=("$2")
+          shift 2
+          ;;
+        --build-host)
+          [[ -z "''${2:-}" ]] && { echo "Error: --build-host requires an argument" >&2; exit 1; }
+          BUILD_ARGS=(--build-host "$2")
           shift 2
           ;;
         *)
@@ -82,7 +89,7 @@ let
       echo "Running '$subcmd' for $HOSTNAME on ''${#TARGET_HOSTS[@]} target(s)..."
       for target in "''${TARGET_HOSTS[@]}"; do
         echo "  → $target"
-        if ! nixos-rebuild "$subcmd" --flake "$ROOT#$HOSTNAME" --target-host "$target"; then
+        if ! nixos-rebuild "$subcmd" --flake "$ROOT#$HOSTNAME" "''${BUILD_ARGS[@]}" --target-host "$target"; then
           echo "  ✗ $target failed" >&2
           failed+=("$target")
         fi
@@ -127,7 +134,7 @@ in
       run_multi_target switch
     else
       echo "Switching to configuration for $HOSTNAME..."
-      nixos-rebuild switch --sudo --flake "$ROOT#$HOSTNAME"
+      nixos-rebuild switch --sudo --flake "$ROOT#$HOSTNAME" "''${BUILD_ARGS[@]}"
       { i3-msg restart || swaymsg reload; } 2>/dev/null || true
     fi
   '';
