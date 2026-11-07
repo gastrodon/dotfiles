@@ -65,6 +65,7 @@ module/
     scripts.nix              # Helper scripts (brightness, lock, etc.)
   bench.nix                  # Hardware bench (stone): udev names, camera, bench-snap/bench-view
   tpm-client-cert.nix        # Generic TPM2 PKCS#11 client-cert tooling (twink opts in)
+  theme/                    # Solarized dark/light palettes, chosen per host (default.nix keys on hostname)
   home-manager/              # Home Manager user-level config (runs as eva)
     default.nix              # HM entrypoint: sets extraSpecialArgs, imports all HM modules
     git.nix                  # Git config
@@ -76,7 +77,6 @@ module/
     zed/                     # Zed editor + extensions + keymap + language modules
     zsh/                     # Zsh, nix-assembled prompt (prompt.nix), aliases, initContent
     claude.nix               # claude-code-bun package + `c` alias; claude-wrapper.nix merges profile drop-ins at launch
-  theme/                    # Solarized dark/light palettes, chosen per host
 package/                     # Overlay (overlays.default): sys, rend, tpm-client-cert, claude-config-merge
 check.nix                    # flake checks (claude-config-merge, wrapper argv)
 ```
