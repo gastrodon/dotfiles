@@ -65,7 +65,7 @@ module/
     scripts.nix              # Helper scripts (brightness, lock, etc.)
   bench.nix                  # Hardware bench (stone): udev names, camera, bench-snap/bench-view
   tpm-client-cert.nix        # Generic TPM2 PKCS#11 client-cert tooling (twink opts in)
-  theme/                    # Solarized dark/light palettes, chosen per host (default.nix keys on hostname)
+  theme/                     # Solarized dark/light palettes, chosen per host (default.nix keys on hostname)
   home-manager/              # Home Manager user-level config (runs as eva)
     default.nix              # HM entrypoint: sets extraSpecialArgs, imports all HM modules
     git.nix                  # Git config
