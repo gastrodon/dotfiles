@@ -34,6 +34,7 @@
       owner = config.identity.username;
     };
   };
+  users.users.${config.identity.username}.linger = true;
 
   home-manager.users.${config.identity.username}.imports = [
     ./home-manager/claude.nix

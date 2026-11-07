@@ -63,6 +63,24 @@ in
     claudeRc
   ];
 
+  config.systemd.user.services.claude-rc = {
+    Unit = {
+      Description = "Claude Code remote control";
+      After = [ "network-online.target" ];
+      Wants = [ "network-online.target" ];
+    };
+    Service = {
+      ExecStart = lib.getExe claudeRc;
+      WorkingDirectory = "%h";
+      Environment = [
+        "PATH=%h/.nix-profile/bin:/etc/profiles/per-user/%u/bin:/run/current-system/sw/bin"
+      ];
+      Restart = "on-failure";
+      RestartSec = 30;
+    };
+    Install.WantedBy = [ "default.target" ];
+  };
+
   # Claude Desktop reads sshConfigs from ~/.claude/settings.json, which Claude Code also
   # writes to; merge our key in instead of owning the file. Hosts resolve via ssh.nix.
   config.home.activation.claudeDesktopSshConfigs = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
