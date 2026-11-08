@@ -2,7 +2,6 @@
   config,
   pkgs,
   lib,
-  claude-code-nix,
   palette,
   ...
 }:
@@ -10,21 +9,7 @@
 let
   cfg = config.programs.zed-editor;
 
-  claude-agent-acp = pkgs.claude-agent-acp.override {
-    claude-code = claude-code-nix.packages.${pkgs.stdenv.hostPlatform.system}.default;
-  };
-
-  userSettings = import ./settings.nix { inherit palette; } // {
-    agent_servers."Claude Code" = {
-      type = "custom";
-      command = lib.getExe claude-agent-acp;
-      env.CLAUDE_CODE_EXECUTABLE = lib.getExe config.programs.claude.package;
-      default_config_options = {
-        mode = "auto";
-        effort = "low";
-      };
-    };
-  };
+  userSettings = import ./settings.nix { inherit palette; };
   userKeymaps = import ./keymap.nix;
   snippets = (import ./snippets.nix).greek;
 
