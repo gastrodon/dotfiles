@@ -4,7 +4,6 @@
     bindings = {
       "ctrl-p" = "command_palette::Toggle";
       "ctrl-o" = "file_finder::Toggle";
-      "ctrl-t" = "agent::NewThread";
       "ctrl-shift-w" = "git::Worktree";
       "ctrl-w" = "pane::CloseActiveItem";
       "ctrl-shift-o" = "multi_workspace::FocusWorkspaceSidebar";
@@ -51,11 +50,6 @@
     # Pane already binds ctrl-w to pane::CloseActiveItem; ctrl-shift-w must not close.
     context = "Pane";
     bindings."ctrl-shift-w" = "git::Worktree";
-  }
-  {
-    # A second ctrl+shift+o, now inside the sidebar, focuses its thread filter.
-    context = "ThreadsSidebar";
-    bindings."ctrl-shift-o" = "agents_sidebar::FocusSidebarFilter";
   }
   {
     context = "ProjectPanel";
