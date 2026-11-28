@@ -15,7 +15,10 @@
 
   networking.hostName = "twink";
 
-  services.tailscaleClient.enable = true;
+  services.tailscaleClient = {
+    enable = true;
+    lab = true;
+  };
 
   services.openssh.settings = {
     PermitRootLogin = "no";
