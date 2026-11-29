@@ -39,10 +39,12 @@ in
       useRoutingFeatures = lib.mkIf cfg.lab "client";
       extraUpFlags = [ "--login-server=${cfg.loginServer}" ];
       # On the LAN, DNS is blocky via DHCP (EVA-551); off it, Headscale's split DNS sends gastrodon.io to blocky over the router.
+      # The operator logs in and out without sudo.
       extraSetFlags = [
         "--accept-dns=${lib.boolToString cfg.lab}"
         "--accept-routes=${lib.boolToString cfg.lab}"
         "--ssh=${lib.boolToString cfg.ssh}"
+        "--operator=${config.identity.username}"
       ];
     };
 
