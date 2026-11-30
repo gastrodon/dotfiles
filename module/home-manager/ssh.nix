@@ -4,8 +4,8 @@
   ...
 }:
 let
-  # `<name>` reaches the box over the LAN; `<name>-ts` over the tailnet. MagicDNS is off
-  # (--accept-dns=false), so `tailscale nc` resolves the tailnet name via the daemon.
+  # `<name>` reaches the box over the LAN; `<name>-ts` over the tailnet. `tailscale nc` resolves the
+  # tailnet name via the daemon, so it works with MagicDNS off (--accept-dns=false, as on stone).
   # HostKeyAlias keeps one known_hosts entry per box across both paths.
   tailnetProfile = name: {
     "${name}-ts" = {

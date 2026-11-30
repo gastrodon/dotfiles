@@ -26,7 +26,7 @@ in
     lab = lib.mkOption {
       type = lib.types.bool;
       default = false;
-      description = "Reach the lab over the tailnet: accept the subnet router's routes and split DNS for gastrodon.io. Off for hosts on the LAN.";
+      description = "Reach the lab over the tailnet: accept the subnet router's routes and Tailscale DNS (blocky). Off for hosts on the LAN.";
     };
   };
 
@@ -38,7 +38,7 @@ in
       # Loose rp_filter, so replies from routed subnets are not dropped.
       useRoutingFeatures = lib.mkIf cfg.lab "client";
       extraUpFlags = [ "--login-server=${cfg.loginServer}" ];
-      # On the LAN, DNS is blocky via DHCP (EVA-551); off it, Headscale's split DNS sends gastrodon.io to blocky over the router.
+      # On the LAN, DNS is blocky via DHCP (EVA-551); off it, Headscale sends every query to blocky over the tailnet.
       # The operator logs in and out without sudo.
       extraSetFlags = [
         "--accept-dns=${lib.boolToString cfg.lab}"
