@@ -10,7 +10,6 @@
     ../../module/bluetooth.nix
     ../../module/claude-code.nix
     ../../module/tailscale.nix
-    ../../module/tpm-client-cert.nix
   ];
 
   networking.hostName = "twink";
@@ -26,10 +25,6 @@
     KbdInteractiveAuthentication = false;
   };
 
-  tpmClientCert = {
-    enable = true;
-    token = "lab-mtls";
-  };
   environment.systemPackages = [
     pkgs.sys
     pkgs.rend

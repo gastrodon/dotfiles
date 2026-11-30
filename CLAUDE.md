@@ -64,7 +64,6 @@ module/
     blocks.nix               # i3blocks status bar config
     scripts.nix              # Helper scripts (brightness, lock, etc.)
   bench.nix                  # Hardware bench (stone): udev names, camera, bench-snap/bench-view
-  tpm-client-cert.nix        # Generic TPM2 PKCS#11 client-cert tooling (twink opts in)
   theme/                     # Solarized dark/light palettes, chosen per host (default.nix keys on hostname)
   home-manager/              # Home Manager user-level config (runs as eva)
     default.nix              # HM entrypoint: sets extraSpecialArgs, imports all HM modules
@@ -77,7 +76,7 @@ module/
     zed/                     # Zed editor + extensions + keymap + language modules
     zsh/                     # Zsh, nix-assembled prompt (prompt.nix), aliases, initContent
     claude.nix               # claude-code-bun package + `c` alias; claude-wrapper.nix merges profile drop-ins at launch
-package/                     # Overlay (overlays.default): sys, rend, tpm-client-cert, claude-config-merge
+package/                     # Overlay (overlays.default): sys, rend, claude-config-merge
 check.nix                    # flake checks (claude-config-merge, wrapper argv)
 ```
 
@@ -113,7 +112,7 @@ foo.url = "git+ssh://git@github.com/gastrodon/foo";
 
 **NixOS modules** — new system-level config goes in `module/<name>.nix` (or a subdir with `default.nix`), then imported in `hosts/shared.nix`, or in the relevant `hosts/<host>/configuration.nix` if it's host-specific.
 
-**Custom packages** live in `package/` and arrive through `overlays.default` (applied to both hosts). Lab capability is not in this flake: install `lab-access`, `lab-claude` and `lab-mtls` with `nix profile add git+https://git.lab.gastrodon.io/lab/pkgs.git#<profile>`; this repo only hooks what a profile drops into `~/.nix-profile/share` (ssh, git, profile.d, claude drop-ins).
+**Custom packages** live in `package/` and arrive through `overlays.default` (applied to both hosts). Lab capability is not in this flake: install `lab-access` and `lab-claude` with `nix profile add git+https://git.lab.gastrodon.io/lab/pkgs.git#<profile>`; this repo only hooks what a profile drops into `~/.nix-profile/share` (ssh, git, profile.d, claude drop-ins).
 
 **NUR** — Firefox extensions use NUR. The overlay is set up in `flake.nix`.
 
