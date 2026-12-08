@@ -49,6 +49,7 @@
         ripgrep
         coreutils
         tmux
+        signal-desktop
       ];
 
       programs.home-manager.enable = true;
