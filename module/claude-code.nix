@@ -38,5 +38,6 @@
 
   home-manager.users.${config.identity.username}.imports = [
     ./home-manager/claude.nix
+    ./home-manager/discord-mcp.nix
   ];
 }
