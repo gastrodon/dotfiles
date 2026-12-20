@@ -73,7 +73,7 @@
       nixosConfigurations.stone = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = {
-	  inherit claude-code-nix claude-desktop-nix nixpkgs-unstable;
+          inherit claude-code-nix claude-desktop-nix nixpkgs-unstable;
           palette = paletteFor "stone";
         };
         modules = [
