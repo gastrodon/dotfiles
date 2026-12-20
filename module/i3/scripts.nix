@@ -248,6 +248,12 @@ let
     else
       ''${pkgs.scrot}/bin/scrot -s -f -o "$tmp"'';
 
+  copyText =
+    if wayland then
+      "${pkgs.wl-clipboard}/bin/wl-copy"
+    else
+      "${pkgs.xclip}/bin/xclip -selection clipboard";
+
   screenshot = pkgs.writeScriptBin "screenshot" ''
     #!/bin/sh
     dir="$HOME/Pictures/scrot"
@@ -265,6 +271,7 @@ let
     n=1
     while [ -e "$out" ]; do out="$dir/$name-$n.png"; n=$((n + 1)); done
     mv "$tmp" "$out"
+    printf '%s' "$out" | ${copyText}
     ${pkgs.libnotify}/bin/notify-send "Screenshot saved" "$out"
   '';
 
